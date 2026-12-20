@@ -1,84 +1,3 @@
-Nandhitha10
-DS_JAVA_MODULE-07
-Repository navigation
-Code
-Pull requests
-Agents
-Actions
-Projects
-Security and quality
-Insights
-You’re making changes in a project you don’t have write access to. Submitting a change will write it to a new branch in your fork Harieenesh/DS_JAVA_MODULE-07, so you can send a pull request.
-DS_JAVA_MODULE-07
-/
-Ex8-Detection of Cycle.md
-in
-main
-
-Edit
-
-Preview
-Indent mode
-
-Spaces
-Indent size
-
-4
-Line wrap mode
-
-Soft wrap
-Editing Ex8-Detection of Cycle.md file contents
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
 # Ex8 Detection of Cycle and Finding the Starting Node in a Linked List
 ## DATE:7/12/2026
 ## AIM:
@@ -130,6 +49,42 @@ class DetectCycle {
         if (fast == null || fast.next == null)
             return null;
 
-Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
-No file chosen
-Attach files by dragging & dropping, selecting or pasting them.
+        slow = head;
+        while (slow != fast) {
+            slow = slow.next;
+            fast = fast.next;
+        }
+
+        return slow;   
+    }
+
+    public static void main(String[] args) {
+
+        Node head = new Node(1);
+        head.next = new Node(2);
+        head.next.next = new Node(3);
+        head.next.next.next = new Node(4);
+        head.next.next.next.next = new Node(5);
+
+        head.next.next.next.next.next = head.next.next;
+
+        Node cycleStart = detectCycle(head);
+
+        if (cycleStart != null)
+            System.out.println("Cycle starts at node: " + cycleStart.data);
+        else
+            System.out.println("No cycle detected.");
+    }
+}
+  
+
+```
+
+## Output:
+
+<img width="459" height="153" alt="image" src="https://github.com/user-attachments/assets/956e0d1f-b504-4175-853e-7171cb9ffed0" />
+
+
+## Result:
+The program successfully detects whether a cycle exists in the linked list.
+If a cycle is present, it correctly identifies and returns the node where the cycle begins.
